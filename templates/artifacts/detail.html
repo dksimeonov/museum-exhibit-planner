@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>{{ artifact.title }}</h1>
+
+<p><strong>Curator:</strong> {{ artifact.curator.full_name }}</p>
+<p><strong>Origin:</strong> {{ artifact.origin|default:"—" }}</p>
+<p><strong>Year:</strong> {{ artifact.year_estimated|default:"—" }}</p>
+<p><strong>On display:</strong> {{ artifact.is_on_display }}</p>
+
+<p>
+  <a href="{% url 'artifacts:edit' artifact.pk %}">Edit</a> |
+  <a href="{% url 'artifacts:delete' artifact.pk %}">Delete</a> |
+  <a href="{% url 'artifacts:list' %}">Back</a>
+</p>
+</body>
+</html>

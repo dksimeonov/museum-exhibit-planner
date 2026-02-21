@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Artifacts</title>
+</head>
+<body>
+<h1>Artifacts</h1>
+
+<p><a href="{% url 'artifacts:create' %}">Create artifact</a></p>
+
+<ul>
+  {% for artifact in artifacts %}
+    <li>
+      <a href="{% url 'artifacts:detail' artifact.pk %}">{{ artifact.title }}</a>
+      — {{ artifact.curator.full_name }}
+    </li>
+  {% empty %}
+    <li>No artifacts yet.</li>
+  {% endfor %}
+</ul>
+</body>
+</html>

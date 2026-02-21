@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Delete artifact</h1>
+
+<p>Are you sure you want to delete <strong>{{ artifact.title }}</strong>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Confirm delete</button>
+</form>
+
+<p><a href="{% url 'artifacts:detail' artifact.pk %}">Cancel</a></p>
+</body>
+</html>
