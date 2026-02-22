@@ -1,23 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Artifacts</title>
-</head>
-<body>
-<h1>Artifacts</h1>
+{% extends "base.html" %}
+{% load custom_filters %}
 
-<p><a href="{% url 'artifacts:create' %}">Create artifact</a></p>
+{% block title %}Artifacts{% endblock %}
 
-<ul>
-  {% for artifact in artifacts %}
-    <li>
-      <a href="{% url 'artifacts:detail' artifact.pk %}">{{ artifact.title }}</a>
-      — {{ artifact.curator.full_name }}
-    </li>
-  {% empty %}
-    <li>No artifacts yet.</li>
-  {% endfor %}
-</ul>
-</body>
-</html>
+{% block content %}
+<div class="museum-hero mb-4">
+  <h1 class="display-6 mb-1">Artifacts Collection</h1>
+  <p class="lead mb-0">Catalog and manage artifacts available for exhibits.</p>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="h5 mb-0">All artifacts</h2>
+        <small class="text-muted">Showing {{ artifacts|length }} item{{ artifacts|length|pluralize }}</small>
+      </div>
+      <a class="btn btn-accent" href="{% url 'artifacts:create' %}">+ Add artifact</a>
+    </div>
+
+    {% if artifacts %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Artifact</th>
+              <th>Curator</th>
+              <th>Notes</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for artifact in artifacts %}
+              <tr>
+                <td class="fw-semibold">
+                  <a class="text-decoration-none" href="{% url 'artifacts:detail' artifact.pk %}">
+                    {{ artifact.title }}
+                  </a>
+                  {% if artifact.is_on_display %}
+                    <span class="badge badge-museum ms-2">Available</span>
+                  {% else %}
+                    <span class="badge text-bg-secondary ms-2">Not available</span>
+                  {% endif %}
+                </td>
+                <td>{{ artifact.curator.full_name }}</td>
+                <td class="text-muted">{{ artifact.description|short_text:60|default:"—" }}</td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'artifacts:edit' artifact.pk %}">Edit</a>
+                  <a class="btn btn-sm btn-outline-danger" href="{% url 'artifacts:delete' artifact.pk %}">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">
+        No artifacts yet. Add your first artifact to start building exhibits.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

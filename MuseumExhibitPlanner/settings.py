@@ -40,7 +40,8 @@ INSTALLED_APPS = [
 
     'artifacts',
     'exhibits',
-    'staff'
+    'staff',
+    'common'
 ]
 
 MIDDLEWARE = [
@@ -80,11 +81,11 @@ WSGI_APPLICATION = 'MuseumExhibitPlanner.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "museum_exhibit_planner",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
+        "NAME": "your_database_name",
+        "USER": "your_postgres_user",
+        "PASSWORD": "your_postgres_password",
         "HOST": "127.0.0.1",
-        "PORT": "15432",
+        "PORT": "5432",
     }
 }
 

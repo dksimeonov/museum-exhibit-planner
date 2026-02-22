@@ -41,4 +41,4 @@ class Curator(models.Model):
 
     @property
     def display_speciality(self):
-        return self.email or "-"
+        return self.speciality or "-"

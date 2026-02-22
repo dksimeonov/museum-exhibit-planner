@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Exhibit{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-2 text-danger">Delete exhibit</h1>
+        <p class="mb-3">
+          Are you sure you want to delete <strong>{{ exhibit.title }}</strong>?
+        </p>
+
+        <div class="bg-light border rounded p-3 mb-3">
+          <div><strong>Status:</strong> {{ exhibit.get_status_display }}</div>
+          <div><strong>Theme:</strong> {{ exhibit.theme|default:"—" }}</div>
+        </div>
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-danger" type="submit">Yes, delete</button>
+            <a class="btn btn-outline-secondary" href="{% url 'exhibits:detail' exhibit.pk %}">Cancel</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

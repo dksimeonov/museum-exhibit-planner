@@ -1,21 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<h1>{{ artifact.title }}</h1>
+{% extends "base.html" %}
+{% load custom_filters %}
 
-<p><strong>Curator:</strong> {{ artifact.curator.full_name }}</p>
-<p><strong>Origin:</strong> {{ artifact.origin|default:"—" }}</p>
-<p><strong>Year:</strong> {{ artifact.year_estimated|default:"—" }}</p>
-<p><strong>On display:</strong> {{ artifact.is_on_display }}</p>
+{% block title %}{{ artifact.title }}{% endblock %}
 
-<p>
-  <a href="{% url 'artifacts:edit' artifact.pk %}">Edit</a> |
-  <a href="{% url 'artifacts:delete' artifact.pk %}">Delete</a> |
-  <a href="{% url 'artifacts:list' %}">Back</a>
-</p>
-</body>
-</html>
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <div class="muted-small">Artifact</div>
+    <h1 class="brand-serif display-6 mb-1">{{ artifact.title }}</h1>
+    <div class="text-muted">
+      Curator: <strong>{{ artifact.curator.full_name }}</strong>
+      {% if artifact.is_on_display %}
+        <span class="badge text-bg-success ms-2"><i class="bi bi-eye"></i> On display</span>
+      {% else %}
+        <span class="badge text-bg-secondary ms-2"><i class="bi bi-box"></i> In storage</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'artifacts:edit' artifact.pk %}">
+      <i class="bi bi-pencil"></i> Edit
+    </a>
+    <a class="btn btn-outline-danger" href="{% url 'artifacts:delete' artifact.pk %}">
+      <i class="bi bi-trash"></i> Delete
+    </a>
+    <a class="btn btn-primary" href="{% url 'artifacts:list' %}">
+      <i class="bi bi-arrow-left"></i> Back
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm page-card">
+      <div class="card-body">
+        <h2 class="h5 brand-serif">Description</h2>
+        {% if artifact.description %}
+          <p class="mb-0">{{ artifact.description|short_text:400 }}</p>
+        {% else %}
+          <p class="text-muted mb-0">No description yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm page-card">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Details</h2>
+
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted">Origin</span>
+          <span>{{ artifact.origin|default:"—" }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span class="text-muted">Estimated year</span>
+          <span>{{ artifact.year_estimated|default:"—" }}</span>
+        </div>
+
+        <div class="d-flex justify-content-between py-2">
+          <span class="text-muted">Created</span>
+          <span>{{ artifact.created_at|date:"d M Y" }}</span>
+        </div>
+      </div>
+    </div>
+
+    {% if artifact.exhibits.exists %}
+      <div class="card shadow-sm page-card mt-4">
+        <div class="card-body">
+          <h2 class="h6 mb-3">Shown in exhibits</h2>
+          <ul class="mb-0">
+            {% for ex in artifact.exhibits.all %}
+              <li><a href="{% url 'exhibits:detail' ex.pk %}">{{ ex.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

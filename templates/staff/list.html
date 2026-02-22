@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Curators{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="brand-serif display-6 mb-1">Curators</h1>
+    <p class="text-muted mb-0">People responsible for exhibits and collections.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'staff:create' %}">
+    <i class="bi bi-person-plus"></i> Create curator
+  </a>
+</div>
+
+<div class="card shadow-sm page-card">
+  <div class="card-body">
+    {% if curators %}
+      <div class="list-group">
+        {% for curator in curators %}
+          <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+             href="{% url 'staff:detail' curator.pk %}">
+            <div>
+              <div class="fw-semibold">{{ curator.full_name }}</div>
+              <div class="text-muted small">
+                {{ curator.speciality|default:"No speciality set" }}
+              </div>
+            </div>
+            {% if curator.is_external %}
+              <span class="badge text-bg-warning"><i class="bi bi-star"></i> External</span>
+            {% else %}
+              <span class="badge text-bg-secondary">Internal</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">No curators yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

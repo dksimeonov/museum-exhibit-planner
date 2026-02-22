@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Curator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-2 text-danger">Delete curator</h1>
+        <p class="mb-3">
+          Are you sure you want to delete <strong>{{ curator.full_name }}</strong>?
+        </p>
+
+        <div class="bg-light border rounded p-3 mb-3">
+          <div><strong>Email:</strong> {{ curator.email|default:"—" }}</div>
+          <div><strong>Speciality:</strong> {{ curator.speciality|default:"—" }}</div>
+          <div><strong>External:</strong> {{ curator.is_external }}</div>
+        </div>
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-danger" type="submit">Yes, delete</button>
+            <a class="btn btn-outline-secondary" href="{% url 'staff:detail' curator.pk %}">Cancel</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -33,6 +33,19 @@ class CuratorCreateForm(forms.ModelForm):
             raise forms.ValidationError("Please enter first and last name.")
         return name
 
+
 class CuratorEditForm(CuratorCreateForm):
-    """" Same fields/UX, different class to keep views clean."""
+    """ Same fields/UX, different class to keep views clean."""
     pass
+
+
+class CuratorDeleteForm(forms.ModelForm):
+    class Meta:
+        model = Curator
+        fields = ("full_name", "email", "speciality", "is_external")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.disabled = True
